@@ -190,6 +190,9 @@ Set-AdvancedAuditPolicy -Subcategory 'Audit Policy Change' `
     -Success enable -Failure enable
 Set-AdvancedAuditPolicy -Subcategory 'Authentication Policy Change' `
     -Success enable -Failure disable
+# VSA X can generate excessive Authorization Policy Change events, affecting performance.
+Set-AdvancedAuditPolicy -Subcategory 'Authorization Policy Change' `
+    -Success disable -Failure disable
 Set-AdvancedAuditPolicy -Subcategory 'Filtering Platform Policy Change' `
     -Success enable -Failure disable
 Set-AdvancedAuditPolicy -Subcategory 'MPSSVC Rule-Level Policy Change' `
